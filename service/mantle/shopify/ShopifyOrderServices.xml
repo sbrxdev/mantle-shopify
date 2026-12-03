@@ -562,6 +562,7 @@
             </if>
 
             <entity-find-one entity-name="mantle.facility.Facility" value-field="facility" />
+            <if condition="!facility"><return/></if>
 
             <!-- get all the shopify fulfillment orders from this shipment -->
             <set field="orderIdList" from="shipmentItemList.orderId.unique( false )"/>

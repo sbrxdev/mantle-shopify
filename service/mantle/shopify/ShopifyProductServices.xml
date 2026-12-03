@@ -836,7 +836,7 @@
     <service verb="queue" noun="ProductInventory">
         <in-parameters>
             <parameter name="assetId" required="true"/>
-            <parameter name="productId" required="true"/>
+            <parameter name="productId"/>
         </in-parameters>
         <out-parameters>
             <parameter name="productCategoryIdList"/>
@@ -844,6 +844,7 @@
         <actions>
             <entity-find-one entity-name="mantle.product.asset.Asset" value-field="asset"/>
             <set field="facilityId" from="asset.facilityId"/>
+            <set field="productId" from="asset.productId"/>
             <entity-find-one entity-name="mantle.product.ProductIdentification" value-field="productPidt">
                 <field-map field-name="productIdTypeEnumId" value="PidtInventoryItemShopify"/>
                 <field-map field-name="productId"/></entity-find-one>
