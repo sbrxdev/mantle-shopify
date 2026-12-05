@@ -565,6 +565,12 @@
 
             <!-- get all the shopify fulfillment orders from this shipment -->
             <set field="orderIdList" from="shipmentItemList.orderId.unique( false )"/>
+            <if condition="!facility">
+                <entity-find-count entity-name="mantle.shopify.ShopifyFulfillmentOrder" count-field="shopifyOrderCount">
+                    <econdition field-name="orderId" operator="in" from="orderIdList"/></entity-find-count>
+                <if condition="shopifyOrderCount"><return error="true" message="Shipment ${shipmentId} has no origin facility, cannot send its fulfillment to Shopify"/></if>
+                <return/>
+            </if>
             <entity-find entity-name="mantle.shopify.ShopifyFulfillmentOrder" list="fulfillmentOrders">
                 <econdition field-name="orderId" operator="in" from="orderIdList"/>
                 <econdition field-name="locationId" from="facility.externalId"/>
